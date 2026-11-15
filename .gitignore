@@ -4,3 +4,6 @@ out
 .env*
 *.tsbuildinfo
 next-env.d.ts
+
+# raw stock sheets (re-import with npm run import-stock)
+data/source/

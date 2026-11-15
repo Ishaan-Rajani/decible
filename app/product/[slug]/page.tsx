@@ -1,165 +1,117 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PRODUCTS, bySlug, formatINR, savingsPct } from "@/lib/products";
-import ProductCard from "@/components/ProductCard";
+import ProductCard, { ProductVisual } from "@/components/ProductCard";
+import { getLiveProducts, getProduct, getRelated } from "@/lib/catalog";
+import { priceLabel, stockLabel } from "@/lib/types";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return getLiveProducts().map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = bySlug(slug);
-  return { title: p ? `${p.name} — DECIBEL` : "Product — DECIBEL" };
+  const p = getProduct(slug);
+  return { title: p ? `${p.brand} ${p.title} — DECIBEL` : "Product — DECIBEL" };
 }
 
-export default async function ProductPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = bySlug(slug);
+  const product = getProduct(slug);
   if (!product) notFound();
+  const related = getRelated(product);
 
-  const related = PRODUCTS.filter(
-    (p) => p.category === product.category && p.slug !== product.slug
-  ).slice(0, 4);
+  const specs: [string, string][] = [
+    ["Brand", product.brand],
+    ["Model code", product.model],
+    ["Department", product.categoryName],
+    ["Type", product.subcategory],
+    ...(product.series ? ([["Series", product.series]] as [string, string][]) : []),
+    ...(product.finish ? ([["Finish", product.finish]] as [string, string][]) : []),
+    ["Sold per", product.unit],
+    ["MRP", priceLabel(product)],
+    ["Units in stock", product.stock.toLocaleString("en-IN")],
+  ];
+
+  const description =
+    product.blurb ||
+    (product.description && product.description.toLowerCase() !== product.title.toLowerCase() ? product.description : "");
 
   return (
-    <div className="mx-auto max-w-[1280px] px-6 pt-10 lg:px-12">
-      {/* Breadcrumb */}
-      <p className="text-caption text-smoke">
-        <Link href="/catalogue" className="hover:underline">
-          Catalogue
-        </Link>{" "}
-        /{" "}
-        <Link
-          href={`/catalogue?category=${encodeURIComponent(product.category)}`}
-          className="hover:underline"
-        >
-          {product.category}
+    <div className="mx-auto max-w-[1320px] px-4 pt-8 sm:px-6 lg:px-10">
+      <p className="text-[13px] text-smoke">
+        <Link href="/catalogue" className="hover:text-ink">Catalogue</Link>
+        <span className="mx-2">/</span>
+        <Link href={`/catalogue?category=${product.category}`} className="hover:text-ink">{product.categoryName}</Link>
+        <span className="mx-2">/</span>
+        <Link href={`/catalogue?category=${product.category}&sub=${encodeURIComponent(product.subcategory)}`} className="hover:text-ink">
+          {product.subcategory}
         </Link>
       </p>
 
-      <div className="mt-6 grid gap-12 lg:grid-cols-[7fr_5fr]">
-        {/* Gallery */}
-        <div>
-          <div className="rounded-[4px] border border-ash bg-pure-white p-1">
-            <div className="aspect-[4/3] overflow-hidden rounded-[4px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={product.gallery[0]}
-                alt={product.name}
-                className="h-full w-full object-cover"
-              />
-            </div>
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="group">
+          <div className="aspect-square overflow-hidden rounded-[10px] ring-1 ring-black/5 lg:sticky lg:top-[130px]">
+            <ProductVisual product={product} size="hero" />
           </div>
-          {product.gallery.length > 1 && (
-            <div className="mt-4 grid grid-cols-3 gap-4">
-              {product.gallery.slice(1, 4).map((g, i) => (
-                <div key={i} className="rounded-[4px] border border-ash bg-pure-white p-1">
-                  <div className="aspect-square overflow-hidden rounded-[4px]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={g}
-                      alt={`${product.name} — view ${i + 2}`}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* Details */}
         <div>
-          <p className="text-caption text-smoke">
-            {product.brand} · {product.category}
-          </p>
-          <h1 className="font-serif-display mt-2 text-heading text-ink-black">
-            {product.name}
-          </h1>
-          <span className="accent-rule mt-3" />
+          <Link href={`/catalogue?brand=${product.brandSlug}`} className="eyebrow text-smoke hover:text-ink">
+            {product.brand}
+          </Link>
+          <h1 className="font-display mt-3 text-[40px] leading-[1.05] sm:text-[52px]">{product.title}</h1>
+          <p className="mt-2 font-mono text-[13px] text-smoke">{product.model}</p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="rounded-[40px] border border-charcoal px-4 py-1.5 text-caption text-ink-black">
-              {product.condition}
+          <div className="mt-6 flex flex-wrap gap-2">
+            <span className={"rounded-full px-3 py-1 text-[13px] " + (product.stock > 0 ? "bg-forest text-paper" : "bg-ash text-charcoal")}>
+              ● {stockLabel(product.stock)}
             </span>
-            <span className="rounded-[40px] border border-charcoal px-4 py-1.5 text-caption text-ink-black">
-              {product.stock}
-            </span>
-            <span className="rounded-[40px] border border-charcoal px-4 py-1.5 text-caption text-ink-black">
-              Save {savingsPct(product)}%
-            </span>
+            <span className="rounded-full border border-ash px-3 py-1 text-[13px] text-charcoal">{product.subcategory}</span>
+            {product.finish && <span className="rounded-full border border-ash px-3 py-1 text-[13px] text-charcoal">{product.finish}</span>}
           </div>
 
-          <div className="mt-6">
-            <p className="text-body text-smoke">
-              Retail <s>{formatINR(product.retailPrice)}</s>
+          <div className="mt-8 rounded-card border border-ash bg-surface p-6">
+            <p className="text-[13px] text-smoke">{product.mrp ? "Maximum retail price" : "Pricing"}</p>
+            <p className="font-display mt-1 text-[44px] leading-none">{priceLabel(product)}</p>
+            <p className="mt-3 text-[13px] text-charcoal">
+              Trade, project and volume pricing available — enquire for your best price. Taxes as applicable.
             </p>
-            <p className="mt-1 text-[38px] leading-[1.23] text-ink-black">
-              {formatINR(product.price)}
-            </p>
-            <p className="mt-1 text-caption text-smoke">
-              Price is for the exact unit photographed. Taxes as applicable.
-            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href={`/enquire?product=${encodeURIComponent(product.slug)}`}
+                className="rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper hover:bg-charcoal"
+              >
+                Enquire about this
+              </Link>
+              <Link href={`/catalogue?category=${product.category}`} className="rounded-full border border-ash px-6 py-3 text-[15px] hover:border-charcoal">
+                More {product.categoryName}
+              </Link>
+            </div>
           </div>
 
-          <p className="mt-6 text-body text-charcoal">{product.blurb}</p>
+          {description && <p className="mt-8 max-w-[60ch] text-[16px] leading-relaxed text-charcoal">{description}</p>}
 
-          <div className="mt-8 flex items-center gap-4">
-            <Link
-              href={`/demo?product=${encodeURIComponent(product.slug)}`}
-              className="rounded-[4px] bg-ink-black px-[23px] py-3 text-body text-pure-white"
-            >
-              Book a Demo
-            </Link>
-            <Link
-              href="/catalogue"
-              className="text-body text-ink-black underline underline-offset-4"
-            >
-              Keep browsing
-            </Link>
-          </div>
-
-          {/* Specs */}
           <div className="mt-10">
-            <h2 className="font-serif-display text-heading-sm text-ink-black">
-              Specifications
-            </h2>
-            <div className="mt-4 rounded-[4px] border border-ash bg-pure-white">
-              {product.specs.map(([k, v], i) => (
-                <div
-                  key={k}
-                  className={
-                    "flex justify-between gap-6 px-4 py-3" +
-                    (i > 0 ? " border-t border-ash" : "")
-                  }
-                >
-                  <span className="text-caption text-smoke">{k}</span>
-                  <span className="text-right text-caption text-ink-black">{v}</span>
+            <p className="eyebrow text-smoke">Details</p>
+            <dl className="mt-4 divide-y divide-ash border-y border-ash">
+              {specs.map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-6 py-3 text-[14px]">
+                  <dt className="text-smoke">{k}</dt>
+                  <dd className={"text-right " + (k === "Model code" ? "font-mono text-[13px]" : "")}>{v}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </div>
 
-      {/* Related */}
       {related.length > 0 && (
-        <section className="pt-14">
-          <h2 className="font-serif-display text-heading-sm text-ink-black">
-            More in {product.category}
-          </h2>
-          <span className="accent-rule mt-3" />
-          <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
+        <section className="pt-24">
+          <p className="eyebrow text-smoke">Also in stock</p>
+          <h2 className="font-display mt-3 text-[36px]">More {product.subcategory.toLowerCase()}</h2>
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}

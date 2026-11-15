@@ -1,0 +1,70 @@
+// Hand-curated display names, product photos and homepage picks,
+// keyed by "<brand>|<model as in sheet>". Anything not listed gets an auto-generated title.
+//   featured: 2 = homepage flagship, 1 = "recommended" (sorted first in the catalogue)
+//   image:      file in /public/products (sourced from manufacturer/retailer product shots)
+
+export const OVERRIDES = {
+  // ---- Homepage flagships ----
+  "JVC|DLA-NZ8BE": { title: "DLA-NZ8 D-ILA Laser Projector", featured: 2, image: "/products/jvc-dla-nz8.jpg", blurb: "Flagship-class D-ILA laser projector for dedicated home cinemas." },
+  "Totem|FSTRTB": { title: "Tribe Tower", featured: 2, image: "/products/totem-tribe-tower.jpg", blurb: "Slim, wall-friendly floorstanding speaker from Totem's Tribe family." },
+  "LD Systems|LDMAUI P900 G": { title: "MAUI P900", featured: 2, image: "/products/ld-maui-p900.jpg", blurb: "Column PA system designed with Porsche Design Studio, from LD Systems' MAUI line." },
+  "JVC|DLA NP5BE": { title: "DLA-NP5 4K D-ILA Projector", featured: 2, image: "/products/jvc-dla-np5.jpg", blurb: "Native 4K D-ILA projector for serious home theatre rooms." },
+  "LD Systems|LDMAUI44": { title: "MAUI 44", featured: 2, image: "/products/ld-maui-44-g2.jpg", blurb: "Powered column PA with a 15\" subwoofer base." },
+  "NAD|T787 C": { title: "T 787 AV Receiver", featured: 2, image: "/products/nad-t787.jpg", blurb: "Modular-design AV surround receiver for multi-channel home cinema." },
+  "ELAC|F6.2": { title: "Debut F6.2 Floorstanding Speaker", featured: 2, image: "/products/elac-debut-f62.jpg", blurb: "Three-way floorstanding speaker from ELAC's Debut 2.0 range." },
+  "Bluesound|PULSE 2i BLK": { title: "PULSE 2i", featured: 2, image: "/products/bluesound-pulse-2i.jpg", blurb: "Wireless multi-room streaming speaker running BluOS." },
+
+  // ---- Recommended ----
+  "Totem|FSARB": { title: "Arro", featured: 1, blurb: "Compact floorstander with Totem's signature imaging." },
+  "LD Systems|LDMAUI28G2": { title: "MAUI 28 G2", featured: 1, image: "/products/ld-maui-28-g2.jpg" },
+  "LD Systems|LDCURV500PES": { title: "CURV 500 PES", featured: 1, image: "/products/ld-curv500-pes.jpg", blurb: "Portable array system from the CURV 500 range." },
+  "Audac|GIAX/B": { title: "GIAX", featured: 1, image: "/products/audac-giax.jpg" },
+  "Audac|M2": { title: "M2 Audio Matrix", featured: 1, image: "/products/audac-m2.jpg" },
+  "PSB|Imagine W3 Gloss Black": { title: "Imagine W3", featured: 1 },
+  "Kasper|AVALON X520": { title: "Avalon X520 5.2 AV Receiver", featured: 1 },
+  "Pioneer|A-40AE(B) MGP": { title: "A-40AE Integrated Amplifier", featured: 1 },
+
+  // ---- Photos only ----
+  "Audac|SMA750": { image: "/products/audac-sma750.jpg" },
+  "Audac|CALI660/W": { image: "/products/audac-cali660.png" },
+  "LD Systems|LDU505BPH": { image: "/products/ld-u505-bph.jpg" },
+  "LD Systems|LDU506CS4": { image: "/products/ld-u506-cs4.jpg" },
+  "Gravity|GSP4722B": { image: "/products/gravity-gsp4722b.jpg" },
+  "Pioneer|SE-C7BT(B)CU": { image: "/products/pioneer-se-c7bt.jpg" },
+  "in-akustik|Exz.II High Speed HDMI w Ethernet 12.5M ( 6244312 )": { image: "/products/inakustik-exzellenz-hdmi.webp" },
+
+  // ---- Display names ----
+  "Totem|FSTR3B": { title: "Tribe III" },
+  "Totem|FSTR2B": { title: "Tribe II" },
+  "Totem|FSTR1B": { title: "Tribe I" },
+  "Totem|FSKINIC8": { title: "KIN IC 8 In-Ceiling" },
+  "Totem|FSKINIC81": { title: "KIN IC 81 In-Ceiling" },
+  "Totem|FSKINIC82": { title: "KIN IC 82 In-Ceiling" },
+  "Totem|FSKINIC8-SLIM": { title: "KIN IC 8 Slim In-Ceiling" },
+  "Totem|FSKINIW6C-SLIM": { title: "KIN IW6C Slim In-Wall" },
+  "Totem|FSTRIBETRIOB": { title: "Tribe Trio" },
+  "Totem|FSTRIW8S-CE ( SUB + AMP )": { title: "Tribe In-Wall Sub 8 (with Amp)" },
+  "Totem|FSTAC6.5 II": { title: "TAC 6.5 II" },
+  "Totem|FSTAC8 II": { title: "TAC 8 II" },
+  "Totem|FSTAW6.5 II": { title: "TAW 6.5 II" },
+  "Totem|FSTAW8 II": { title: "TAW 8 II" },
+  "Totem|FPSTANDTRIBE": { title: "Tribe Speaker Stand" },
+  "NAD|MDC BluOS-2": { title: "MDC BluOS-2 Streaming Module" },
+  "Pioneer|PL-990/YXE8": { title: "PL-990 Automatic Turntable" },
+  "Pioneer|SBX-101(B)CUP": { title: "SBX-101 Soundbar" },
+  "Pioneer|SBX-301(B)CUP": { title: "SBX-301 Soundbar" },
+  "Pioneer|S-52(W)MMP": { title: "S-52 Speaker" },
+  "PSB|Imagine Mini Black Ash": { title: "Imagine Mini" },
+  "PSB|Imagine XB  Black": { title: "Imagine XB" },
+  "PSB|Imagine XC Centor Channel Black Ash": { title: "Imagine XC Centre Channel" },
+  "PSB|CS1000 Black": { title: "CustomSound CS1000 Outdoor" },
+  "PSB|CS500 White": { title: "CustomSound CS500 Outdoor" },
+  "LD Systems|LD DDQSUB212": { title: "DDQ SUB 212" },
+  "LD Systems|LD DDQ12": { title: "DDQ 12" },
+  "Audac|GIAX/W": { title: "GIAX" },
+  "Audac|IMEO1/B": { title: "IMEO1" },
+  "Audac|IMEO1/W": { title: "IMEO1" },
+  "Dune HD|DUNE HD TRAVELER": { title: "Traveler Media Player" },
+  "Dune HD|DUNE HD CONNECT-WE": { title: "Connect Media Player" },
+  "Zappiti|ZAPPITI PLAYER 4K": { title: "Player 4K" },
+};

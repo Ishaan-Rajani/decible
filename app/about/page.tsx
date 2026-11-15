@@ -1,47 +1,58 @@
 import Link from "next/link";
+import { getCategories, getStats } from "@/lib/catalog";
 
 export const metadata = { title: "About — DECIBEL" };
 
 export default function AboutPage() {
+  const stats = getStats();
+  const categories = getCategories();
   return (
     <div>
-      <div className="mx-auto max-w-[1280px] px-6 pt-10 lg:px-12">
-        <h1 className="font-serif-display text-heading-lg text-ink-black">
-          About Decibel
+      <div className="mx-auto max-w-[1320px] px-4 pt-12 sm:px-6 lg:px-10">
+        <p className="eyebrow text-smoke">About</p>
+        <h1 className="font-display mt-3 max-w-[18ch] text-[48px] leading-[1.02] sm:text-[64px]">
+          A catalogue built from <em className="text-brass">what&apos;s actually here.</em>
         </h1>
-        <span className="accent-rule mt-3" />
-        <div className="mt-6 max-w-[64ch] space-y-4 text-body text-charcoal">
-          <p>
-            Decibel sells professional sound, lighting and DJ equipment at a
-            fraction of its retail price. Our inventory comes from rental
-            fleets, demo floors, closed venues, and open-box returns — gear
-            that has worked for a living and been maintained like it.
-          </p>
-          <p>
-            Every unit is serviced and bench-tested before it is listed, and
-            every listing describes the exact serial on our floor: its hours,
-            its history, and what was replaced. Nothing is sold sight unseen
-            unless you want it that way — the demo warehouse exists so you can
-            hear precisely what you are buying.
-          </p>
-          <p>
-            We keep the catalogue small on purpose. When something sells, it
-            comes down; when something arrives, it goes up only after it has
-            been through the bench.
-          </p>
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+          <div className="max-w-[62ch] space-y-5 text-[17px] leading-relaxed text-charcoal">
+            <p>
+              Decibel supplies professional audio, hi-fi, home cinema, installation sound, cabling and architectural
+              lighting. We work with homeowners and hobbyists, and just as often with installers, integrators and
+              dealers kitting out entire buildings.
+            </p>
+            <p>
+              The catalogue you&apos;re browsing is generated directly from our warehouse stock sheets. If a model is
+              listed, it&apos;s on the shelf — with the unit count right there on the page. When it sells out, it comes
+              down.
+            </p>
+            <p>
+              Prices are shown at MRP. Ask us for trade, project or volume pricing; we&apos;ll quote against live stock.
+            </p>
+          </div>
+          <dl className="grid grid-cols-2 gap-px self-start overflow-hidden rounded-[10px] border border-ash bg-ash">
+            {[
+              [stats.models.toLocaleString("en-IN"), "models in stock"],
+              [stats.units.toLocaleString("en-IN"), "units on hand"],
+              [String(stats.brands), "brands"],
+              [String(categories.length), "departments"],
+            ].map(([n, l]) => (
+              <div key={l} className="bg-surface p-6">
+                <dt className="font-display text-[44px] leading-none">{n}</dt>
+                <dd className="mt-2 text-[13px] text-smoke">{l}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 
-      <section className="mt-14 w-full bg-forest">
-        <div className="mx-auto max-w-[1280px] px-6 py-12 lg:px-12">
-          <h2 className="font-serif-display max-w-[26ch] text-[30px] leading-[1.27] text-pure-white">
-            The listening room is open Tuesday to Sunday, by appointment.
+      <section className="grain mt-24 bg-forest text-paper">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-4 py-16 sm:px-6 lg:px-10">
+          <h2 className="font-display max-w-[24ch] text-[36px] leading-[1.1]">
+            Have a list? Send it over and we&apos;ll check it against the shelves.
           </h2>
-          <p className="mt-5 text-body">
-            <Link href="/demo" className="text-butter-highlight underline underline-offset-4">
-              Book a demo
-            </Link>
-          </p>
+          <Link href="/enquire" className="rounded-full bg-paper px-6 py-3 text-[15px] font-medium text-ink hover:bg-brass-soft">
+            Start an enquiry
+          </Link>
         </div>
       </section>
     </div>

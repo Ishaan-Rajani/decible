@@ -1,47 +1,48 @@
 import Link from "next/link";
 
-export default function Footer() {
+export default function Footer({ categories }: { categories: { slug: string; name: string }[] }) {
   return (
-    <footer className="mt-14 border-t border-ash bg-cream-paper">
-      <div className="mx-auto grid max-w-[1280px] gap-8 px-6 py-12 md:grid-cols-4 lg:px-12">
+    <footer className="grain mt-24 bg-night text-[#cfc9bf]">
+      <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-16 sm:px-6 md:grid-cols-[2fr_1fr_1fr_1fr] lg:px-10">
         <div>
-          <p className="text-[16px] tracking-[0.35em] text-ink-black">DECIBEL</p>
-          <p className="mt-4 max-w-[28ch] text-caption text-smoke">
-            Professional sound, lighting and DJ equipment — serviced, tested,
-            and priced well below retail.
+          <p className="text-[15px] font-semibold tracking-[0.32em] text-paper">DECIBEL</p>
+          <p className="font-display mt-5 max-w-[22ch] text-[30px] leading-[1.15] text-paper">
+            Sound, cinema and install gear — <em className="text-brass-soft">on the shelf, not on order.</em>
           </p>
         </div>
         <div>
-          <p className="text-caption text-smoke">Shop</p>
-          <ul className="mt-3 space-y-2 text-caption text-charcoal">
-            <li><Link href="/catalogue" className="hover:underline">Full catalogue</Link></li>
-            <li><Link href="/catalogue?category=Line%20Arrays" className="hover:underline">Line arrays</Link></li>
-            <li><Link href="/catalogue?category=Subwoofers" className="hover:underline">Subwoofers</Link></li>
-            <li><Link href="/catalogue?category=DJ%20Controllers" className="hover:underline">DJ controllers</Link></li>
-            <li><Link href="/catalogue?category=Full%20Rigs" className="hover:underline">Full rigs</Link></li>
+          <p className="eyebrow text-smoke">Shop</p>
+          <ul className="mt-4 space-y-2 text-[14px]">
+            {categories.slice(0, 5).map((c) => (
+              <li key={c.slug}>
+                <Link href={`/catalogue?category=${c.slug}`} className="hover:text-paper">{c.name}</Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
-          <p className="text-caption text-smoke">Company</p>
-          <ul className="mt-3 space-y-2 text-caption text-charcoal">
-            <li><Link href="/about" className="hover:underline">About us</Link></li>
-            <li><Link href="/demo" className="hover:underline">Book a demo</Link></li>
+          <p className="eyebrow text-smoke">More</p>
+          <ul className="mt-4 space-y-2 text-[14px]">
+            {categories.slice(5).map((c) => (
+              <li key={c.slug}>
+                <Link href={`/catalogue?category=${c.slug}`} className="hover:text-paper">{c.name}</Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
-          <p className="text-caption text-smoke">Visit</p>
-          <p className="mt-3 text-caption text-charcoal">
-            Demo warehouse, by appointment only.
-            <br />
-            Open Tue–Sun, 11:00–20:00.
-          </p>
+          <p className="eyebrow text-smoke">Company</p>
+          <ul className="mt-4 space-y-2 text-[14px]">
+            <li><Link href="/about" className="hover:text-paper">About us</Link></li>
+            <li><Link href="/brands" className="hover:text-paper">Brands</Link></li>
+            <li><Link href="/enquire" className="hover:text-paper">Trade &amp; project enquiries</Link></li>
+          </ul>
         </div>
       </div>
-      <div className="border-t border-ash">
-        <div className="mx-auto max-w-[1280px] px-6 py-5 lg:px-12">
-          <p className="text-caption text-smoke">
-            © 2026 Decibel. All equipment sold as described, demo before purchase encouraged.
-          </p>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-3 px-4 py-5 text-[12px] text-smoke sm:px-6 lg:px-10">
+          <p>© 2026 Decibel. Prices shown are MRP; taxes as applicable.</p>
+          <p>Stock levels updated from warehouse sheets.</p>
         </div>
       </div>
     </footer>
